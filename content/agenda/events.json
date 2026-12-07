@@ -1,29 +1,6 @@
 {
   "events": [
     {
-      "date_end": "2026-11-06",
-      "date": "2026-11-02",
-      "title": "Herfstvakantie"
-    },
-    {
-      "date_end": "2026-11-11",
-      "date": "2026-11-11",
-      "title": "Wapenstilstand"
-    },
-    {
-      "date_end": "",
-      "date": "2026-11-13",
-      "title": "Bibliotheek",
-      "time": "15.10 uur - 16.00 uur",
-      "description": "Breng na schooltijd een bezoekje aan onze bib."
-    },
-    {
-      "date_end": "2026-11-29",
-      "date": "2026-11-29",
-      "title": "Sinterklaasontbijt",
-      "description": "georganiseerd door onze vriendenkring"
-    },
-    {
       "date_end": "2026-12-04",
       "date": "2026-12-04",
       "title": "Grootouderfeest",
