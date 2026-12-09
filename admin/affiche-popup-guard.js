@@ -3,45 +3,41 @@
  * Bij opslaan blijft enkel de laatst aangeduide pop-up actief.
  */
 (function () {
-  function getPopup(event) {
-    if (!event || !event.get) return null;
-    return event.get("popup");
-  }
-
-  function isPopupOn(event) {
-    var popup = getPopup(event);
-    if (popup && popup.get) return popup.get("enabled") === true;
-    // Oude flat field
-    return event && event.get && event.get("show_as_popup") === true;
+  function popupEnabled(event) {
+    if (!event || !event.get) return false;
+    var popup = event.get("popup");
+    if (popup && popup.get && popup.get("enabled") === true) return true;
+    return event.get("show_as_popup") === true;
   }
 
   function disablePopup(event) {
-    var popup = getPopup(event);
+    var popup = event.get("popup");
     if (popup && popup.set) {
       return event.set("popup", popup.set("enabled", false));
     }
-    if (event.get("show_as_popup") === true) {
-      return event.set("show_as_popup", false);
-    }
-    return event;
+    return event.set("show_as_popup", false);
   }
 
-  function ensurePopupDates(event) {
-    var popup = getPopup(event);
-    if (!popup || !popup.set) return event;
-
+  function ensureDates(event) {
+    var popup = event.get("popup");
     var eventDate = event.get("date") || "";
     var eventEnd = event.get("date_end") || eventDate;
-    var next = popup;
 
-    if (!next.get("from") && eventDate) {
-      next = next.set("from", eventDate);
-    }
-    if (!next.get("until") && eventEnd) {
-      next = next.set("until", eventEnd);
+    if (popup && popup.set) {
+      var next = popup;
+      if (!next.get("from") && eventDate) next = next.set("from", eventDate);
+      if (!next.get("until") && eventEnd) next = next.set("until", eventEnd);
+      return next === popup ? event : event.set("popup", next);
     }
 
-    return next === popup ? event : event.set("popup", next);
+    var nextEvent = event;
+    if (!nextEvent.get("popup_from") && eventDate) {
+      nextEvent = nextEvent.set("popup_from", eventDate);
+    }
+    if (!nextEvent.get("popup_until") && eventEnd) {
+      nextEvent = nextEvent.set("popup_until", eventEnd);
+    }
+    return nextEvent;
   }
 
   CMS.registerEventListener({
@@ -56,24 +52,17 @@
 
       var popupIndexes = [];
       events.forEach(function (event, index) {
-        if (isPopupOn(event)) popupIndexes.push(index);
+        if (popupEnabled(event)) popupIndexes.push(index);
       });
 
       if (popupIndexes.length === 0) return data;
 
-      // Behoud de laatste aangeduide pop-up in de lijst
       var keepIndex = popupIndexes[popupIndexes.length - 1];
 
       var nextEvents = events.map(function (event, index) {
         if (!event || typeof event.set !== "function") return event;
-
-        if (index === keepIndex) {
-          return ensurePopupDates(event);
-        }
-
-        if (isPopupOn(event)) {
-          return disablePopup(event);
-        }
+        if (index === keepIndex) return ensureDates(event);
+        if (popupEnabled(event)) return disablePopup(event);
         return event;
       });
 
