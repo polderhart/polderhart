@@ -192,8 +192,10 @@ collections:
                   name: "affiche",
                   widget: "file",
                   required: false,
-                  media_folder: "assets/pictures",
-                  public_folder: "/assets/pictures",
+                  media_folder: "/assets/affiches",
+                  public_folder: "/assets/affiches",
+                  choose_url: false,
+                  hint: "Klik op het veld en gebruik Upload om een bestand vanaf je computer te kiezen (JPG, PNG of PDF).",
                 }
               - {
                   label: "Affiche tonen als pop-up op de homepagina",
