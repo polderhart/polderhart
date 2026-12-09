@@ -110,6 +110,123 @@
   color: var(--text-tertiary);
 }
 
+.agenda-event__affiche {
+  margin-top: var(--space-lg);
+}
+
+.agenda-event__affiche-link {
+  display: block;
+  max-width: 16rem;
+}
+
+.agenda-event__affiche-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--c-white);
+}
+
+.agenda-event__affiche-pdf {
+  display: inline-flex;
+  width: auto;
+}
+
+/* Homepage affiche pop-up */
+.affiche-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.affiche-modal[hidden] {
+  display: none;
+}
+
+.affiche-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.55);
+}
+
+.affiche-modal__dialog {
+  position: relative;
+  z-index: 1;
+  max-width: min(92vw, 56rem);
+  max-height: min(90vh, 56rem);
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.affiche-modal__close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--c-white);
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.affiche-modal__close:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.affiche-modal__body {
+  max-width: 100%;
+  max-height: min(84vh, 52rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.affiche-modal__image {
+  display: block;
+  max-width: min(92vw, 56rem);
+  max-height: min(84vh, 52rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.affiche-modal__pdf {
+  display: block;
+  width: min(92vw, 56rem);
+  height: min(84vh, 52rem);
+  border: 0;
+  background: var(--c-white);
+}
+
+@media (max-width: 768px) {
+  .affiche-modal {
+    padding: var(--space-md);
+  }
+
+  .affiche-modal__pdf {
+    width: 92vw;
+    height: 78vh;
+  }
+}
+
 @media (max-width: 1024px) {
   .agenda-container {
     padding: 0 var(--space-4xl);

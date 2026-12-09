@@ -1,6 +1,17 @@
 {
   "hero_title": "Schoolraad",
   "hero_subtitle": "",
-
-  "placeholder_text": "Hier komt binnenkort meer informatie over de schoolraad."
+  "chair_label": "Voorzitter",
+  "chair_name": "Mevrouw Annelies Declercq",
+  "members_title": "Leden van de schoolraad",
+  "group1_title": "Vertegenwoordigers van de lokale gemeenschap",
+  "group1_members": "<li class=\"step-card__list-item\">Mevrouw Heidi Debeerst</li><li class=\"step-card__list-item\">Mevrouw Brike Timperman</li>",
+  "group2_title": "Namens de ouders",
+  "group2_members": "<li class=\"step-card__list-item\">Mevrouw Lindsey Demeulenaere</li><li class=\"step-card__list-item\">Mevrouw Katrien Goethals</li>",
+  "group3_title": "Namens het personeel",
+  "group3_members": "<li class=\"step-card__list-item\">Mevrouw Tina Ducheyne</li><li class=\"step-card__list-item\">Mevrouw Hanne Van Buynder</li><li class=\"step-card__list-item\">Mevrouw Marianne Vermeersch</li>",
+  "group4_title": "Namens directie school",
+  "group4_members": "<li class=\"step-card__list-item\">Mevrouw Ingrid Igodt</li>",
+  "group5_title": "Namens schoolbestuur",
+  "group5_members": "<li class=\"step-card__list-item\">Hr Geert Quintens</li>"
 }
