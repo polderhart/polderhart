@@ -1,6 +1,7 @@
 /**
  * Homepagina-affiche pop-up
  * Toont maximaal één actieve agenda-affiche per browsersessie.
+ * Zichtbaar tussen popup_from en popup_until (met eventdatum als fallback).
  */
 
 (function () {
@@ -18,17 +19,27 @@
     return String(event.date || "") + "|" + String(event.title || "");
   }
 
-  function eventEndDate(event) {
-    const raw = event.date_end || event.date;
+  function parseDay(raw, endOfDay) {
     if (!raw) return null;
-    const d = new Date(raw + "T23:59:59");
+    const day = String(raw).slice(0, 10);
+    const d = new Date(day + (endOfDay ? "T23:59:59" : "T00:00:00"));
     return isNaN(d.getTime()) ? null : d;
   }
 
-  function isEventPast(event) {
-    const end = eventEndDate(event);
-    if (!end) return true;
-    return end.getTime() < Date.now();
+  function popupFromDate(event) {
+    return parseDay(event.popup_from || event.date, false);
+  }
+
+  function popupUntilDate(event) {
+    return parseDay(event.popup_until || event.date_end || event.date, true);
+  }
+
+  function isPopupVisibleNow(event) {
+    const from = popupFromDate(event);
+    const until = popupUntilDate(event);
+    if (!from || !until) return false;
+    const now = Date.now();
+    return now >= from.getTime() && now <= until.getTime();
   }
 
   function wasSeen(event) {
@@ -54,7 +65,7 @@
           event &&
           event.show_as_popup === true &&
           event.affiche &&
-          !isEventPast(event) &&
+          isPopupVisibleNow(event) &&
           !wasSeen(event)
         );
       })
@@ -135,7 +146,6 @@
         return;
       }
       if (e.key !== "Tab") return;
-      // Enige focusbare controle is de sluitknop
       e.preventDefault();
       closeBtn.focus();
     }
