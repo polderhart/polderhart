@@ -179,13 +179,13 @@
       "title": "Proefwerken L1-L6"
     },
     {
-      "show_as_popup": true,
+      "show_as_popup": false,
       "date_end": "2027-06-25",
       "popup_until": "2026-12-12",
       "time": "15.10 uur - 16.00 uur",
       "date": "2027-06-25",
       "title": "Bibliotheek",
-      "affiche": "/assets/affiches/erger.png",
+      "affiche": "",
       "description": "Breng na schooltijd een bezoekje aan onze bib.",
       "popup_from": "2026-12-09"
     },
