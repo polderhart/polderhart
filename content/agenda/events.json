@@ -72,8 +72,8 @@
       "date_end": "2027-03-06",
       "date": "2027-03-06",
       "title": "Opendeurdag",
-      "affiche": "/assets/pictures/sophie-hanseeuw.jpg",
-      "show_as_popup": true,
+      "affiche": "",
+      "show_as_popup": false,
       "popup_until": "2026-12-12",
       "popup_from": "2026-12-09"
     },
