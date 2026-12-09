@@ -1,7 +1,7 @@
 /**
  * Homepagina-affiche pop-up
  * Toont maximaal één actieve agenda-affiche per browsersessie.
- * Zichtbaar tussen popup_from en popup_until (met eventdatum als fallback).
+ * Zichtbaar tussen popup.from en popup.until (met eventdatum als fallback).
  */
 
 (function () {
@@ -26,12 +26,29 @@
     return isNaN(d.getTime()) ? null : d;
   }
 
+  function popupSettings(event) {
+    const popup = event && event.popup;
+    if (popup && typeof popup === "object") return popup;
+    // Oude flat fields (compatibiliteit)
+    return {
+      enabled: event && event.show_as_popup === true,
+      from: event && event.popup_from,
+      until: event && event.popup_until,
+    };
+  }
+
+  function isPopupEnabled(event) {
+    return popupSettings(event).enabled === true;
+  }
+
   function popupFromDate(event) {
-    return parseDay(event.popup_from || event.date, false);
+    const popup = popupSettings(event);
+    return parseDay(popup.from || event.date, false);
   }
 
   function popupUntilDate(event) {
-    return parseDay(event.popup_until || event.date_end || event.date, true);
+    const popup = popupSettings(event);
+    return parseDay(popup.until || event.date_end || event.date, true);
   }
 
   function isPopupVisibleNow(event) {
@@ -63,7 +80,7 @@
       .filter(function (event) {
         return (
           event &&
-          event.show_as_popup === true &&
+          isPopupEnabled(event) &&
           event.affiche &&
           isPopupVisibleNow(event) &&
           !wasSeen(event)
