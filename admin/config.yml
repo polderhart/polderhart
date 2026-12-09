@@ -196,30 +196,10 @@ collections:
                   public_folder: "/assets/pictures",
                 }
               - {
-                  label: "Affiche tonen als pop-up op de homepagina",
-                  name: "show_as_popup",
-                  widget: "boolean",
-                  default: false,
+                  label: "Homepagina pop-up",
+                  name: "popup",
+                  widget: "affiche-popup",
                   required: false,
-                  hint: "Er mag maar één pop-up tegelijk actief zijn. Bij opslaan worden andere pop-ups automatisch uitgeschakeld.",
-                }
-              - {
-                  label: "Pop-up zichtbaar van",
-                  name: "popup_from",
-                  widget: "datetime",
-                  format: "YYYY-MM-DD",
-                  time_format: false,
-                  required: false,
-                  hint: "Vanaf wanneer de pop-up op de homepagina mag verschijnen (als de pop-up aan staat).",
-                }
-              - {
-                  label: "Pop-up zichtbaar tot",
-                  name: "popup_until",
-                  widget: "datetime",
-                  format: "YYYY-MM-DD",
-                  time_format: false,
-                  required: false,
-                  hint: "Tot wanneer de pop-up zichtbaar blijft. Daarna verdwijnt hij automatisch.",
                 }
 
   # Documenten

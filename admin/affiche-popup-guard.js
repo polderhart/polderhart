@@ -3,8 +3,45 @@
  * Bij opslaan blijft enkel de laatst aangeduide pop-up actief.
  */
 (function () {
+  function getPopup(event) {
+    if (!event || !event.get) return null;
+    return event.get("popup");
+  }
+
   function isPopupOn(event) {
+    var popup = getPopup(event);
+    if (popup && popup.get) return popup.get("enabled") === true;
+    // Oude flat field
     return event && event.get && event.get("show_as_popup") === true;
+  }
+
+  function disablePopup(event) {
+    var popup = getPopup(event);
+    if (popup && popup.set) {
+      return event.set("popup", popup.set("enabled", false));
+    }
+    if (event.get("show_as_popup") === true) {
+      return event.set("show_as_popup", false);
+    }
+    return event;
+  }
+
+  function ensurePopupDates(event) {
+    var popup = getPopup(event);
+    if (!popup || !popup.set) return event;
+
+    var eventDate = event.get("date") || "";
+    var eventEnd = event.get("date_end") || eventDate;
+    var next = popup;
+
+    if (!next.get("from") && eventDate) {
+      next = next.set("from", eventDate);
+    }
+    if (!next.get("until") && eventEnd) {
+      next = next.set("until", eventEnd);
+    }
+
+    return next === popup ? event : event.set("popup", next);
   }
 
   CMS.registerEventListener({
@@ -31,21 +68,11 @@
         if (!event || typeof event.set !== "function") return event;
 
         if (index === keepIndex) {
-          var next = event;
-          var eventDate = event.get("date") || "";
-          var eventEnd = event.get("date_end") || eventDate;
-          // Vul ontbrekende van/tot in met eventdata als vangnet
-          if (!next.get("popup_from") && eventDate) {
-            next = next.set("popup_from", eventDate);
-          }
-          if (!next.get("popup_until") && eventEnd) {
-            next = next.set("popup_until", eventEnd);
-          }
-          return next;
+          return ensurePopupDates(event);
         }
 
         if (isPopupOn(event)) {
-          return event.set("show_as_popup", false);
+          return disablePopup(event);
         }
         return event;
       });
