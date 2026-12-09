@@ -187,6 +187,21 @@ collections:
                   widget: "string",
                   required: false,
                 }
+              - {
+                  label: "Affiche (afbeelding of PDF)",
+                  name: "affiche",
+                  widget: "file",
+                  required: false,
+                  media_folder: "assets/pictures",
+                  public_folder: "/assets/pictures",
+                }
+              - {
+                  label: "Affiche tonen als pop-up op de homepagina",
+                  name: "show_as_popup",
+                  widget: "boolean",
+                  default: false,
+                  required: false,
+                }
 
   # Documenten
   - name: "documenten"
@@ -1029,15 +1044,62 @@ collections:
               widget: "string",
               required: false,
             }
+          - { label: "Voorzitter label", name: "chair_label", widget: "string" }
+          - { label: "Voorzitter naam", name: "chair_name", widget: "string" }
           - {
-              label: "Placeholder label",
-              name: "placeholder_label",
+              label: "Leden titel",
+              name: "members_title",
               widget: "string",
             }
           - {
-              label: "Placeholder tekst",
-              name: "placeholder_text",
+              label: "Groep 1 titel",
+              name: "group1_title",
               widget: "string",
+            }
+          - {
+              label: "Groep 1 leden (HTML lijstitems)",
+              name: "group1_members",
+              widget: "text",
+            }
+          - {
+              label: "Groep 2 titel",
+              name: "group2_title",
+              widget: "string",
+            }
+          - {
+              label: "Groep 2 leden (HTML lijstitems)",
+              name: "group2_members",
+              widget: "text",
+            }
+          - {
+              label: "Groep 3 titel",
+              name: "group3_title",
+              widget: "string",
+            }
+          - {
+              label: "Groep 3 leden (HTML lijstitems)",
+              name: "group3_members",
+              widget: "text",
+            }
+          - {
+              label: "Groep 4 titel",
+              name: "group4_title",
+              widget: "string",
+            }
+          - {
+              label: "Groep 4 leden (HTML lijstitems)",
+              name: "group4_members",
+              widget: "text",
+            }
+          - {
+              label: "Groep 5 titel",
+              name: "group5_title",
+              widget: "string",
+            }
+          - {
+              label: "Groep 5 leden (HTML lijstitems)",
+              name: "group5_members",
+              widget: "text",
             }
 
       # ── Vriendenkring ────────────────────────────────────────────────────

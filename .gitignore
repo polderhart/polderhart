@@ -49,3 +49,9 @@ lerna-debug.log*
 
 # Netlify
 .netlify
+
+# Private project documentation
+credentials.local.md
+.env
+.env.*
+!.env.example

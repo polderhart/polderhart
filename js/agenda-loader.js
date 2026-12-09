@@ -171,6 +171,9 @@
                   escapeHtml(event.description) +
                   "</p>";
               }
+              if (event.affiche) {
+                html += renderAffiche(event.affiche, event.title);
+              }
               html += "</div></div>";
             });
 
@@ -179,6 +182,48 @@
       });
 
     container.innerHTML = html;
+  }
+
+  function isPdf(url) {
+    return /\.pdf($|\?)/i.test(String(url || ""));
+  }
+
+  function isImage(url) {
+    return /\.(jpe?g|png|gif|webp|avif|svg)($|\?)/i.test(String(url || ""));
+  }
+
+  function renderAffiche(url, title) {
+    const safeUrl = encodeURI(String(url));
+    const label = escapeHtml(title || "Affiche");
+    let html = '<div class="agenda-event__affiche">';
+
+    if (isPdf(url)) {
+      html +=
+        '<a class="agenda-event__affiche-pdf btn" href="' +
+        safeUrl +
+        '" target="_blank" rel="noopener">' +
+        "Bekijk affiche (PDF)</a>";
+    } else if (isImage(url)) {
+      html +=
+        '<a class="agenda-event__affiche-link" href="' +
+        safeUrl +
+        '" target="_blank" rel="noopener">' +
+        '<img class="agenda-event__affiche-image" src="' +
+        safeUrl +
+        '" alt="Affiche: ' +
+        label +
+        '" loading="lazy" />' +
+        "</a>";
+    } else {
+      html +=
+        '<a class="agenda-event__affiche-pdf btn" href="' +
+        safeUrl +
+        '" target="_blank" rel="noopener">' +
+        "Bekijk affiche</a>";
+    }
+
+    html += "</div>";
+    return html;
   }
 
   function escapeHtml(str) {
