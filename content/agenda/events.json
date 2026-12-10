@@ -26,12 +26,16 @@
     {
       "date_end": "2026-12-17",
       "date": "2026-12-17",
-      "title": "Oudercontact L1-L3"
+      "title": "Oudercontact lager"
     },
     {
       "date_end": "2026-12-17",
       "date": "2026-12-17",
-      "title": "Kerstmarkt"
+      "title": "Kerstmarkt",
+      "affiche": "/assets/affiches/kerstmarkt.pdf",
+      "show_as_popup": true,
+      "popup_from": "2026-12-10",
+      "popup_until": "2026-12-18"
     },
     {
       "date_end": "2027-01-01",
