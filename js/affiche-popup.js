@@ -91,6 +91,92 @@
       })[0];
   }
 
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+
+    return new Promise(function (resolve, reject) {
+      const script = document.createElement("script");
+      script.src =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      script.async = true;
+      script.onload = function () {
+        if (!window.pdfjsLib) {
+          reject(new Error("pdf.js niet beschikbaar"));
+          return;
+        }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        resolve(window.pdfjsLib);
+      };
+      script.onerror = function () {
+        reject(new Error("pdf.js laden mislukt"));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function renderPdfPoster(url, container) {
+    const loading = document.createElement("p");
+    loading.className = "affiche-modal__pdf-loading";
+    loading.textContent = "Affiche laden…";
+    container.appendChild(loading);
+
+    return loadPdfJs()
+      .then(function (pdfjsLib) {
+        return pdfjsLib.getDocument({ url: url }).promise;
+      })
+      .then(function (pdf) {
+        return pdf.getPage(1);
+      })
+      .then(function (page) {
+        const base = page.getViewport({ scale: 1 });
+        const maxWidth = Math.min(
+          container.clientWidth || Math.min(window.innerWidth - 48, 448),
+          448
+        );
+        // Scherp genoeg voor retina, maar als poster (niet als documentviewer)
+        const scale = (maxWidth * Math.min(window.devicePixelRatio || 1, 2)) / base.width;
+        const viewport = page.getViewport({ scale: scale });
+        const canvas = document.createElement("canvas");
+        canvas.className = "affiche-modal__pdf-poster";
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "Affiche");
+
+        const ctx = canvas.getContext("2d");
+        return page
+          .render({ canvasContext: ctx, viewport: viewport })
+          .promise.then(function () {
+            if (loading.parentNode) loading.parentNode.removeChild(loading);
+            container.appendChild(canvas);
+          });
+      })
+      .catch(function () {
+        if (loading.parentNode) loading.parentNode.removeChild(loading);
+        const fallback = document.createElement("a");
+        fallback.className = "affiche-modal__pdf-fallback btn";
+        fallback.href = url;
+        fallback.target = "_blank";
+        fallback.rel = "noopener";
+        fallback.textContent = "Bekijk affiche (PDF)";
+        container.appendChild(fallback);
+      });
+  }
+
+  function createCloseButton() {
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "affiche-modal__close";
+    closeBtn.setAttribute("aria-label", "Sluiten");
+    closeBtn.innerHTML =
+      '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' +
+      '<path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>' +
+      "</svg>";
+    return closeBtn;
+  }
+
   function createModal(event) {
     const url = String(event.affiche);
     const safeUrl = encodeURI(url);
@@ -106,21 +192,14 @@
     const dialog = document.createElement("div");
     dialog.className = "affiche-modal__dialog";
 
-    const closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "affiche-modal__close";
-    closeBtn.setAttribute("aria-label", "Sluiten");
-    closeBtn.textContent = "×";
+    const closeBtn = createCloseButton();
 
     const body = document.createElement("div");
     body.className = "affiche-modal__body";
 
     if (isPdf(url)) {
-      const frame = document.createElement("iframe");
-      frame.className = "affiche-modal__pdf";
-      frame.src = safeUrl;
-      frame.title = "Affiche PDF";
-      body.appendChild(frame);
+      body.classList.add("affiche-modal__body--pdf");
+      renderPdfPoster(safeUrl, body);
     } else if (isImage(url)) {
       const img = document.createElement("img");
       img.className = "affiche-modal__image";
